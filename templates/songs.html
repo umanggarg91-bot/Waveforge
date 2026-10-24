@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Library — WaveForge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="library-body">
+  <header class="topbar">
+    <a class="brand" href="/">WAVE<span>FORGE</span><i>●</i></a>
+    <nav><a class="nav-link" href="/talk">Talk &amp; Discover</a><a class="nav-link" href="/silent">Silent Discovery</a><a class="nav-link active" href="/songs">Music Library</a><a class="nav-link" href="/discover">Discover Music</a></nav>
+  </header>
+  <main class="page-shell library-shell">
+    <a class="back-link" href="/">← Home</a>
+    <div class="library-hero">
+      <div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SOUNDTRACK</div><h1>Find your <span>frequency.</span></h1><p class="muted">Search your uploaded tracks and saved streaming links. Streaming links open in Discover Music.</p></div>
+      <div class="hero-disc">♫</div>
+    </div>
+    <div class="library-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search songs or artists..."></label><span id="songCount" class="muted"></span></div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="library-grid" id="libraryGrid"></div>
+    <section class="audio-studio panel">
+      <div class="studio-heading"><div><div class="panel-label">WAVEFORGE AUDIO STUDIO</div><h2>Shape your <span>sound.</span></h2></div><span class="status-pill">LIVE PLAYER</span></div>
+      <div class="now-playing"><div class="cover-placeholder" id="nowCover">♫</div><div class="now-meta"><b id="nowTitle">Choose a track</b><small id="nowArtist">Your music will play here</small></div><div class="player-buttons"><button id="prevBtn" aria-label="Previous song">|◀</button><button class="play-main" id="playBtn" aria-label="Play or pause">▶</button><button id="nextBtn" aria-label="Next song">▶|</button></div></div>
+      <canvas id="waveCanvas" height="70" aria-label="Audio waveform visualizer"></canvas>
+      <div class="timeline"><span id="currentTime">0:00</span><input type="range" id="progressBar" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+      <div class="volume-line"><label for="volumeBar">Volume</label><input type="range" id="volumeBar" min="0" max="100" value="80"></div>
+      <div class="eq-grid">
+        <label><span>BASS <b id="bassValue">0 dB</b></span><input id="bassBar" type="range" min="-12" max="12" value="0"></label>
+        <label><span>MID <b id="midValue">0 dB</b></span><input id="midBar" type="range" min="-12" max="12" value="0"></label>
+        <label><span>TREBLE <b id="trebleValue">0 dB</b></span><input id="trebleBar" type="range" min="-12" max="12" value="0"></label>
+      </div>
+      <audio id="audioPlayer" preload="metadata"></audio>
+      <p class="tiny-note">Local audio uses the WaveForge player. Saved YouTube, SoundCloud, and Spotify links open in Discover Music and play through their original platform.</p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/songs.js') }}"></script>
+</body>
+</html>

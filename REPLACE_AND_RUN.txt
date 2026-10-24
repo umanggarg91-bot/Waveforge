@@ -1,0 +1,13 @@
+WAVEFORGE — COMPLETE UPDATED PROJECT
+
+1. BACK UP your existing C:\WaveForge folder first. Stop the Flask server with Ctrl+C.
+2. Extract this ZIP. Copy the contents inside the extracted WaveForge_Complete_Updated folder into C:\WaveForge, allowing the updated files to replace older files. Keep your existing .venv folder. Back up your existing static\music folder before replacing anything.
+3. In C:\WaveForge, copy .env.example to a new file named .env. Open .env in Notepad and set your own WAVEFORGE_ADMIN_USERNAME and WAVEFORGE_ADMIN_PASSWORD. Use a long, unique password. Do not share the .env file or publish it online.
+4. Ensure FFmpeg is installed and `ffmpeg -version` works in a NEW PowerShell window if you want MP4-to-MP3 conversion.
+5. Open PowerShell in C:\WaveForge and run:
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe app.py
+6. Public music library: http://127.0.0.1:5000/songs
+   Private admin login: http://127.0.0.1:5000/admin/login
+
+The upload form is not shown on the public library. The admin page and upload API require a signed-in admin session and a CSRF token. Uploaded tracks remain playable in the public library. Do not expose Flask's development server directly to the public internet; use a production WSGI server and HTTPS for public hosting. When using HTTPS, set WAVEFORGE_HTTPS=1 in .env and restart.

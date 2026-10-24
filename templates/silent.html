@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silent Discovery — WaveForge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">WAVE<span>FORGE</span><i>●</i></a>
+    <nav><a class="nav-link" href="/talk">Talk &amp; Discover</a><a class="nav-link active" href="/silent">Silent Discovery</a><a class="nav-link" href="/songs">Music Library</a></nav>
+  </header>
+  <main class="page-shell silent-shell">
+    <a class="back-link" href="/">← All experiences</a>
+    <div class="eyebrow"><span class="live-dot"></span> NO MIC. JUST MUSIC.</div>
+    <h1>What's your <span>vibe</span> today?</h1>
+    <p class="muted page-intro">Choose the feeling or energy you want from your music. No microphone, no talking — just your choice.</p>
+    <section class="mood-grid" id="moodGrid" aria-label="Choose a music vibe"></section>
+    <div class="silent-bottom">
+      <div><b id="selectedMoodName">Choose a vibe</b><small id="selectedMoodDescription">Pick one of the moods above to continue.</small></div>
+      <button class="button button-primary" id="findMusicBtn" disabled>Find My Music <span>↗</span></button>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/silent.js') }}"></script>
+</body>
+</html>

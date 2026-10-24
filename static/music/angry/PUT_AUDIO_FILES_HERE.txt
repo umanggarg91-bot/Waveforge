@@ -1,0 +1,1 @@
+Put your angry music files in this folder, then add them to static/js/catalog.js.

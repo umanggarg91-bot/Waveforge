@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaveForge — Find your sound</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+  <header class="topbar">
+    <a class="brand" href="/">WAVE<span>FORGE</span><i>●</i></a>
+    <span class="topbar-note">YOUR SOUND. YOUR WORLD.</span>
+  </header>
+
+  <main class="landing-shell">
+    <div class="eyebrow"><span class="live-dot"></span> A NEW WAY TO DISCOVER MUSIC</div>
+    <h1>Find the sound<br>that <span>feels like you.</span></h1>
+    <p class="hero-copy">Let your voice guide the vibe, or quietly choose what you want to hear. Your next favourite track starts here.</p>
+    <a class="discover-cta" href="/discover">Explore YouTube, SoundCloud &amp; Spotify <span>↗</span></a>
+    <style>.discover-cta{display:inline-flex;align-items:center;gap:18px;margin:-15px 0 34px;padding:13px 17px;border:1px solid #ff6a2166;border-radius:10px;background:#ff6a2112;color:#ff8a50;font-size:13px;font-weight:700;transition:.2s}.discover-cta:hover{background:#ff6a2125;transform:translateY(-2px)}.discover-cta span{font-size:18px}</style>
+
+    <section class="path-grid">
+      <a class="path-card talk-card" href="/talk">
+        <div class="card-icon mic-icon">◉</div>
+        <div class="card-kicker">AI-POWERED DISCOVERY</div>
+        <h2>Talk &amp; Discover</h2>
+        <p>Speak naturally. WaveForge estimates vocal emotion and recommends music to explore.</p>
+        <span class="card-action">Explore with your voice <b>↗</b></span>
+        <div class="decor-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </a>
+      <a class="path-card silent-card" href="/silent">
+        <div class="card-icon note-icon">♫</div>
+        <div class="card-kicker">NO MIC. JUST MUSIC.</div>
+        <h2>Silent Discovery</h2>
+        <p>Choose a mood, browse the collection, and find your soundtrack without speaking.</p>
+        <span class="card-action">Choose your vibe <b>↗</b></span>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </a>
+    </section>
+    <div class="landing-foot"><span>10 VIBES TO EXPLORE</span><span>BUILT FOR YOUR LISTENING MOOD</span><span>MADE WITH ♡ FOR MUSIC</span></div>
+  </main>
+</body>
+</html>

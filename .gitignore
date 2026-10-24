@@ -1,0 +1,15 @@
+@"
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.log
+uploads/
+temp/
+.aws/
+*.pem
+*.key
+"@ | Set-Content .gitignore

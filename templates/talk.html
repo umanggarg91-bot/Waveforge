@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk & Discover — WaveForge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">WAVE<span>FORGE</span><i>●</i></a>
+    <nav><a class="nav-link active" href="/talk">Talk &amp; Discover</a><a class="nav-link" href="/silent">Silent Discovery</a><a class="nav-link" href="/songs">Music Library</a></nav>
+  </header>
+  <main class="page-shell">
+    <a class="back-link" href="/">← All experiences</a>
+    <div class="eyebrow"><span class="live-dot"></span> VOICE-POWERED MUSIC DISCOVERY</div>
+    <div class="talk-layout">
+      <section class="voice-panel panel">
+        <div class="panel-label">01 / VOICE SCAN</div>
+        <h1>Tell us how<br>you're <span>feeling.</span></h1>
+        <p class="muted">Speak naturally for a few seconds. Our AI estimates emotion from your voice, then gives you music to explore.</p>
+        <div class="voice-orb" id="voiceOrb"><div class="orb-ring"></div><div class="orb-ring ring-two"></div><div class="orb-core">♫</div></div>
+        <p class="voice-status" id="voiceStatus" aria-live="polite">Ready when you are</p>
+        <div class="voice-actions">
+          <button class="button button-primary" id="recordBtn">● Analyze My Voice</button>
+          <button class="button button-quiet hidden" id="stopBtn">Stop &amp; Analyze</button>
+        </div>
+        <p class="tiny-note">Your browser will ask for microphone permission. You can use Silent Discovery instead.</p>
+      </section>
+
+      <section class="results-panel">
+        <div class="panel-label">02 / YOUR DISCOVERY</div>
+        <div class="detected-card panel" id="detectedCard">
+          <div class="detected-top"><span>DETECTED VOCAL EMOTION</span><span class="status-pill" id="resultState">WAITING</span></div>
+          <div class="detected-mood" id="detectedMood">Your mood is<br><span>waiting to be discovered</span></div>
+          <p class="muted" id="analysisNote">Run a voice scan to unlock your recommendations.</p>
+          <div class="confidence-wrap hidden" id="confidenceWrap"><div class="confidence-label"><span>Model confidence</span><b id="confidenceText">—</b></div><div class="confidence-track"><span id="confidenceFill"></span></div></div>
+        </div>
+        <div class="recommend-head"><div><div class="panel-label">03 / CURATED FOR YOU</div><h2>Recommended <span>for you</span></h2></div><a class="text-link" id="viewAllLink" href="/songs">View library ↗</a></div>
+        <p class="muted small-copy">Your top 6 picks will appear here after the voice scan. You can also choose another vibe anytime.</p>
+        <div class="recommend-grid" id="recommendGrid">
+          <div class="empty-recommend"><span>♫</span><b>Your soundtrack starts here</b><small>Analyze your voice to see music recommendations.</small></div>
+        </div>
+        <button class="button button-outline hidden" id="showMoreBtn">Show More Songs ↓</button>
+        <div class="other-vibes"><div class="panel-label">OR EXPLORE ANOTHER VIBE</div><div class="vibe-chips" id="vibeChips"></div></div>
+      </section>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/talk.js') }}"></script>
+</body>
+</html>

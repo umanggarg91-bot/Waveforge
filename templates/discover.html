@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover Music — WaveForge</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c0f;--panel:#17171d;--line:#303039;--muted:#aaaab5;--orange:#ff793c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#32180e 0,transparent 40%),var(--bg);color:#f7f7fa;font-family:Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}.top{padding:20px clamp(18px,5vw,70px);border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:2px}.brand span{color:var(--orange)}.back{color:var(--muted);font-size:13px}.wrap{max-width:1000px;margin:auto;padding:48px 20px 70px}h1{font-size:clamp(34px,5vw,56px);margin:0 0 12px;letter-spacing:-1.5px}h1 span{color:var(--orange)}.intro{color:var(--muted);line-height:1.7;max-width:680px;margin-bottom:28px}.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.tab{border:1px solid var(--line);background:#19191f;color:#ddd;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700}.tab.active,.tab:hover{border-color:var(--orange);background:#ff793c18;color:#ff9a68}.panel{border:1px solid var(--line);border-radius:16px;background:#131318;padding:clamp(16px,3vw,28px)}label{display:block;font-size:13px;color:#ddd;margin-bottom:9px}form{display:flex;gap:10px}input{min-width:0;flex:1;background:#0b0b0f;color:white;border:1px solid #393943;border-radius:9px;padding:14px;font-size:14px;outline:none}input:focus{border-color:var(--orange)}button.play{border:0;border-radius:9px;background:var(--orange);color:#1b0d06;font-weight:800;padding:0 20px;cursor:pointer}.help{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0}.player{margin-top:22px;min-height:100px;display:grid;place-items:center;border:1px dashed #393943;border-radius:12px;padding:16px;color:var(--muted);text-align:center}.player iframe{display:block;width:100%;border:0;border-radius:10px;min-height:360px}.player.youtube iframe{aspect-ratio:16/9;height:auto;min-height:0}.player.spotify iframe{height:352px;min-height:352px}.player.soundcloud iframe{height:166px;min-height:166px}.message{font-size:13px;color:#ffad86;min-height:18px;margin-top:10px}.disclaimer{font-size:12px;color:#777783;line-height:1.7;margin-top:24px}.footerlinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:13px}@media(max-width:620px){form{flex-direction:column}button.play{padding:13px}.player iframe{min-height:250px}.player.spotify iframe{min-height:352px}}
+</style></head>
+<body><header class="top"><a class="brand" href="/">WAVE<span>FORGE</span> ●</a><a class="back" href="/">← Back to home</a></header>
+<main class="wrap"><p style="color:var(--orange);font-size:11px;font-weight:bold;letter-spacing:2px">MUSIC DISCOVERY</p><h1>Find it. <span>Play it.</span></h1><p class="intro">Paste a public song, video, or playlist link from YouTube, SoundCloud, or Spotify and play it here. WaveForge embeds the original player, so the audio is not downloaded or copied to your computer.</p>
+<div class="tabs" role="tablist" aria-label="Music platform"><button class="tab active" type="button" data-platform="youtube">▶ YouTube</button><button class="tab" type="button" data-platform="soundcloud">☁ SoundCloud</button><button class="tab" type="button" data-platform="spotify">● Spotify</button></div>
+<section class="panel"><label id="link-label" for="track-url">Paste a YouTube video or playlist link</label><form id="embed-form"><input id="track-url" type="url" placeholder="https://www.youtube.com/watch?v=..." required><button class="play" type="submit">Play here ↗</button></form><p class="help" id="link-help">Use a regular YouTube video or playlist URL. Some videos may not allow embedding.</p><div class="message" id="message" aria-live="polite"></div><div class="player" id="player">Your selected song or playlist will appear here.</div></section>
+<p class="disclaimer">WaveForge does not download tracks from these services. Playback and embedding depend on the platform, the track owner, your region, and your account. If a track cannot be embedded, open it on its original service.</p>
+<section class="panel" style="margin-top:28px"><h2 style="margin-top:0">Saved in <span style="color:var(--orange)">WaveForge</span></h2><p class="help">Links saved by the admin appear here and in the public Music Library.</p><div id="savedExternalSongs" style="display:grid;gap:10px;margin-top:16px"><p class="help">Loading saved links…</p></div></section>
+<div class="footerlinks"><a href="/songs">Your WaveForge library →</a><a href="/admin/login">Admin login →</a></div></main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], input=document.getElementById('track-url'), label=document.getElementById('link-label'), help=document.getElementById('link-help'), player=document.getElementById('player'), message=document.getElementById('message');
+let platform='youtube';
+const copy={youtube:['Paste a YouTube video or playlist link','https://www.youtube.com/watch?v=...','Use a regular YouTube video or playlist URL. Some videos may not allow embedding.'],soundcloud:['Paste a SoundCloud track or playlist link','https://soundcloud.com/artist/track','Use a public SoundCloud track or playlist URL with embedding enabled.'],spotify:['Paste a Spotify track, album, or playlist link','https://open.spotify.com/track/...','Spotify embeds may require sign-in, and full playback may depend on the listener’s account.']};
+function setPlatform(next){platform=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.platform===next));label.textContent=copy[next][0];input.placeholder=copy[next][1];help.textContent=copy[next][2];input.value='';message.textContent='';player.className='player';player.textContent='Your selected song or playlist will appear here.'}
+tabs.forEach(t=>t.addEventListener('click',()=>setPlatform(t.dataset.platform)));
+function makeFrame(src,title,cls,height){player.replaceChildren();player.className='player '+cls;const frame=document.createElement('iframe');frame.src=src;frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; clipboard-write';frame.allowFullscreen=true;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';if(height)frame.style.height=height;player.appendChild(frame)}
+document.getElementById('embed-form').addEventListener('submit',e=>{e.preventDefault();message.textContent='';let u;try{u=new URL(input.value.trim())}catch{message.textContent='Please paste a valid link.';return}
+if(platform==='youtube'){
+ const host=u.hostname.toLowerCase().replace(/^www\./,'');if(!['youtube.com','m.youtube.com','youtu.be','music.youtube.com'].includes(host)){message.textContent='Please paste a YouTube link, bro.';return}
+ const list=u.searchParams.get('list');let id='';if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';else id=u.searchParams.get('v')||((u.pathname.match(/^\/(?:shorts|embed)\/([^/?]+)/)||[])[1]||'');
+ if(list){makeFrame('https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(list),'YouTube playlist','youtube')}else if(id){makeFrame('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id),'YouTube video','youtube')}else{message.textContent='I could not find a video or playlist in that link.';return}
+}else if(platform==='soundcloud'){
+ const host=u.hostname.toLowerCase().replace(/^www\./,'');if(!['soundcloud.com','m.soundcloud.com'].includes(host)){message.textContent='Please paste a SoundCloud link, bro.';return}makeFrame('https://w.soundcloud.com/player/?url='+encodeURIComponent(u.href)+'&auto_play=false&visual=true','SoundCloud player','soundcloud')
+}else{
+ const host=u.hostname.toLowerCase().replace(/^www\./,'');if(!['open.spotify.com','spotify.link'].includes(host)){message.textContent='Please paste a Spotify link, bro.';return}if(host==='spotify.link'){message.textContent='Please open the Spotify share link and copy the final open.spotify.com link.';return}const match=u.pathname.match(/^\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);if(!match){message.textContent='Use a Spotify track, album, playlist, episode, or show link.';return}makeFrame('https://open.spotify.com/embed/'+match[1]+'/'+match[2]+'?utm_source=generator','Spotify player','spotify')
+}
+});
+
+function playSavedLink(song) {
+  setPlatform(song.platform);
+  input.value = song.external_url;
+  document.getElementById('embed-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+}
+function safeText(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+async function loadSavedLinks() {
+  const list = document.getElementById('savedExternalSongs');
+  try {
+    const response = await fetch('/api/songs', {cache:'no-store'});
+    const data = await response.json();
+    const songs = (data.songs || []).filter(song => song.external_url && ['youtube','soundcloud','spotify'].includes(song.platform));
+    list.replaceChildren();
+    if (!songs.length) { list.innerHTML = '<p class="help">No streaming links saved yet. The admin can add links from the private dashboard.</p>'; return; }
+    songs.forEach(song => {
+      const row = document.createElement('article');
+      row.style.cssText = 'display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:10px;background:#0d0d12';
+      row.innerHTML = `<div><b>${safeText(song.title)}</b><div class="help">${safeText(song.artist)} · ${safeText(song.platform)} · ${safeText(song.mood)}</div></div><button type="button" class="play" style="min-height:40px;padding:10px 14px">Play here ↗</button>`;
+      row.querySelector('button').addEventListener('click', () => playSavedLink(song));
+      list.appendChild(row);
+    });
+  } catch (_) { list.innerHTML = '<p class="help">Could not load saved links. Refresh the page and try again.</p>'; }
+}
+const initial = new URLSearchParams(location.search);
+const initialPlatform = initial.get('platform');
+const initialUrl = initial.get('url');
+if (initialPlatform && copy[initialPlatform]) setPlatform(initialPlatform);
+if (initialUrl && initialPlatform && copy[initialPlatform]) {
+  input.value = initialUrl;
+  document.getElementById('embed-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+}
+loadSavedLinks();
+</script></body></html>
