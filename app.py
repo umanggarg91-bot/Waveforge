@@ -12,6 +12,7 @@ from flask import Flask, jsonify, render_template, request, redirect, url_for, s
 from werkzeug.utils import secure_filename
 from urllib.parse import urlparse
 from dotenv import load_dotenv
+from ai.music_mood import analyze_music_mood
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -325,6 +326,34 @@ def upload_song():
         output_path.unlink(missing_ok=True)
         app.logger.exception("Song upload failed")
         return jsonify({"ok": False, "error": "WaveForge could not save this file. Check folder permissions and try again."}), 500
+
+
+@app.post("/api/analyze/music-mood")
+def analyze_music():
+    if "audio" not in request.files:
+        return jsonify({"ok": False, "error": "No audio file was received."}), 400
+
+    audio_file = request.files["audio"]
+    if not audio_file.filename:
+        return jsonify({"ok": False, "error": "The audio file is empty."}), 400
+
+    suffix = Path(secure_filename(audio_file.filename)).suffix.lower()
+    if suffix not in VOICE_EXTENSIONS:
+        return jsonify({"ok": False, "error": "Unsupported audio format."}), 400
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="waveforge_music_") as temp_dir:
+            source_path = Path(temp_dir) / ("upload" + suffix)
+            wav_path = Path(temp_dir) / "music.wav"
+            audio_file.save(source_path)
+            convert_to_wav(str(source_path), str(wav_path))
+            result = analyze_music_mood(wav_path)
+            return jsonify({"ok": True, **result})
+    except FileNotFoundError:
+        return jsonify({"ok": False, "error": "FFmpeg was not found. Install FFmpeg and restart WaveForge."}), 500
+    except Exception:
+        app.logger.exception("Music mood analysis failed")
+        return jsonify({"ok": False, "error": "Music mood analysis failed. Check the audio file and try again."}), 500
 
 
 @app.post("/api/analyze")
